@@ -1,0 +1,35 @@
+name: Bug Report
+description: Report a contract validation, mock generation, routing, or server bug.
+labels: ["bug"]
+body:
+  - type: input
+    id: command
+    attributes:
+      label: CLI command or API call
+      placeholder: "mockdock check examples/petstore.openapi.json traffic.json"
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Minimal OpenAPI snippet
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: input
+    id: node_version
+    attributes:
+      label: Node.js version
+      placeholder: "Node v24.22.1"

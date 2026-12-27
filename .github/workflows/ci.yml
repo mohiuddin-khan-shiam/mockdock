@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node-version: [22.18.0, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Run native TypeScript test suite
+        run: node --test tests/*.test.ts
+      - name: Smoke test CLI against example OpenAPI spec and traffic
+        run: |
+          node ./bin/mockdock.ts validate ./examples/petstore.openapi.json
+          node ./bin/mockdock.ts routes ./examples/petstore.openapi.json
+          node ./bin/mockdock.ts check ./examples/petstore.openapi.json ./examples/traffic.json
+        shell: bash

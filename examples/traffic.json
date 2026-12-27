@@ -1,0 +1,40 @@
+[
+  {
+    "id": "list-pets-ok",
+    "request": {
+      "method": "GET",
+      "path": "/pets",
+      "query": { "limit": "10" }
+    },
+    "response": {
+      "status": 200,
+      "body": [
+        { "id": 1, "name": "Milo", "species": "cat", "age": 3, "tags": ["indoor"] }
+      ]
+    }
+  },
+  {
+    "id": "create-pet-ok",
+    "request": {
+      "method": "POST",
+      "path": "/pets",
+      "headers": { "X-API-Key": "secret-key" },
+      "body": { "name": "Nova", "species": "dog", "age": 2, "tags": ["agile", "park"] }
+    },
+    "response": {
+      "status": 201,
+      "body": { "id": 7, "name": "Nova", "species": "dog", "age": 2, "tags": ["agile", "park"] }
+    }
+  },
+  {
+    "id": "get-pet-ok",
+    "request": {
+      "method": "GET",
+      "path": "/pets/42"
+    },
+    "response": {
+      "status": 200,
+      "body": { "id": 42, "name": "Bella", "species": "dog", "age": null, "tags": [] }
+    }
+  }
+]

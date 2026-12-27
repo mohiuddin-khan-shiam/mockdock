@@ -1,0 +1,24 @@
+name: Scheduled Maintenance Check
+
+on:
+  schedule:
+    # Non-round UTC Thursday morning
+    - cron: "43 6 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify native TypeScript tests and example contracts
+        run: |
+          node --test tests/*.test.ts
+          node ./bin/mockdock.ts validate ./examples/petstore.openapi.json
+          node ./bin/mockdock.ts check ./examples/petstore.openapi.json ./examples/traffic.json
